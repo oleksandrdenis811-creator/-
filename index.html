@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подарунок для мами ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: white;
+    background:
+        linear-gradient(rgba(3, 15, 25, 0.35),
+                        rgba(3, 15, 25, 0.45)),
+        url("fon.webp") center center / cover no-repeat fixed;
+    overflow-x: hidden;
+}
+
+#snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.garland {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 45px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.garland span {
+    width: 9px;
+    height: 9px;
+    margin-top: 12px;
+    border-radius: 50%;
+    background: #ffe6a0;
+    box-shadow: 0 0 12px 4px #ffd36a;
+    animation: lights 1.5s infinite alternate;
+}
+
+.garland span:nth-child(2n) {
+    animation-delay: .5s;
+    background: #ffb6a5;
+    box-shadow: 0 0 12px 4px #ff9b82;
+}
+
+.garland span:nth-child(3n) {
+    animation-delay: 1s;
+    background: #c9f5ff;
+    box-shadow: 0 0 12px 4px #9deaff;
+}
+
+@keyframes lights {
+    from { opacity: .45; }
+    to { opacity: 1; }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 75px 18px 35px;
+}
+
+.page {
+    display: none;
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 35px 25px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 25px;
+    background: rgba(5, 20, 30, .62);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 45px rgba(0,0,0,.3);
+    animation: appear .8s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 46px);
+    color: #ffe4ad;
+    text-shadow: 0 0 15px rgba(255,210,130,.5);
+}
+
+.subtitle {
+    font-size: 19px;
+    line-height: 1.6;
+    color: #f4f0e8;
+}
+
+button {
+    margin-top: 25px;
+    padding: 15px 25px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 35px;
+    background: linear-gradient(135deg, #b77b42, #e5b66d);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,.25);
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 25px rgba(255,210,130,.5);
+}
+
+.gift {
+    font-size: 115px;
+    cursor: pointer;
+    display: inline-block;
+    animation: giftMove 2s infinite ease-in-out;
+    filter: drop-shadow(0 0 15px rgba(255,210,120,.4));
+}
+
+@keyframes giftMove {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+.hint {
+    font-size: 18px;
+    color: #ffe4ad;
+}
+
+#message {
+    min-height: 180px;
+    font-size: 20px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    text-align: left;
+    color: #fff8eb;
+}
+
+.signature {
+    margin-top: 20px;
+    font-size: 23px;
+    color: #ffd89a;
+}
+
+.heart {
+    color: #ff9eaa;
+}
+
+@media(max-width: 480px) {
+    .page {
+        padding: 28px 18px;
+    }
+
+    #message {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+
+<div class="garland" id="garland"></div>
+
+<div class="container">
+
+    <!-- ПЕРША СТОРІНКА -->
+    <section class="page active" id="page1">
+        <h1>Для тебе, матусю ❤️</h1>
+
+        <p class="subtitle">
+            У мене є для тебе маленький сюрприз.<br>
+            Сподіваюся, він подарує тобі усмішку!
+        </p>
+
+        <button onclick="showPage(2)">
+            🎁 Подарунок для тебе, мамо
+        </button>
+    </section>
+
+    <!-- ДРУГА СТОРІНКА -->
+    <section class="page" id="page2">
+        <h1>Твій подарунок 🎄</h1>
+
+        <p class="subtitle">
+            Він особливий, тому що зроблений з любов'ю.
+        </p>
+
+        <div class="gift" onclick="openGift()">🎁</div>
+
+        <p class="hint">Натисни на подарунок ❤️</p>
+    </section>
+
+    <!-- ТРЕТЯ СТОРІНКА -->
+    <section class="page" id="page3">
+        <h1>З Днем Святого Миколая, мамо! ❤️</h1>
+
+        <div id="message"></div>
+
+        <div class="signature" id="signature"></div>
+
+        <button onclick="restart()">
+            ↩ Переглянути ще раз
+        </button>
+    </section>
+
+</div>
+
+<script>
+// ГІРЛЯНДА
+const garland = document.getElementById("garland");
+
+for (let i = 0; i < 35; i++) {
+    const light = document.createElement("span");
+    garland.appendChild(light);
+}
+
+// АНІМАЦІЯ СНІГУ
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let width, height;
+let flakes = [];
+
+function resizeCanvas() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+
+    flakes = [];
+
+    for (let i = 0; i < 110; i++) {
+        flakes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: Math.random() * 3 + 1,
+            speed: Math.random() * 1.5 + 0.5,
+            drift: Math.random() * 0.8 - 0.4
+        });
+    }
+}
+
+function drawSnow() {
+    ctx.clearRect(0, 0, width, height);
+
+    flakes.forEach(flake => {
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.size, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255,0.85)";
+        ctx.fill();
+
+        flake.y += flake.speed;
+        flake.x += flake.drift;
+
+        if (flake.y > height) {
+            flake.y = -5;
+            flake.x = Math.random() * width;
+        }
+
+        if (flake.x > width) flake.x = 0;
+        if (flake.x < 0) flake.x = width;
+    });
+
+    requestAnimationFrame(drawSnow);
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+drawSnow();
+
+// ПЕРЕМИКАННЯ СТОРІНОК
+function showPage(number) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number).classList.add("active");
+}
+
+// ВІДКРИТТЯ ПОДАРУНКА
+function openGift() {
+    showPage(3);
+    typeMessage();
+}
+
+// ТЕКСТ, ЯКИЙ ДРУКУЄТЬСЯ ПО ЛІТЕРАХ
+const text = `Матусю, вітаю тебе зі святом Святого Миколая! ❤️
+
+Хочу побажати тобі міцного здоров'я, щастя, спокою та багато радісних моментів.
+
+Нехай у твоєму житті завжди буде місце для усмішок, тепла та здійснення мрій.
+
+Дякую тобі за все, що ти для мене робиш. За твою турботу, підтримку, доброту та любов.
+
+Я дуже ціную тебе і хочу, щоб ти завжди була щаслива.
+
+Ти в мене найкраща мама! ❤️`;
+
+let typingTimer;
+
+function typeMessage() {
+    clearTimeout(typingTimer);
+
+    const message = document.getElementById("message");
+    const signature = document.getElementById("signature");
+
+    message.textContent = "";
+    signature.textContent = "";
+
+    let index = 0;
+
+    function type() {
+        if (index < text.length) {
+            message.textContent += text.charAt(index);
+            index++;
+
+            typingTimer = setTimeout(type, 38);
+        } else {
+            signature.textContent = "З любов'ю, твій син ❤️";
+        }
+    }
+
+    type();
+}
+
+// ПОЧАТИ СПОЧАТКУ
+function restart() {
+    clearTimeout(typingTimer);
+    showPage(1);
+}
+</script>
+
+</body>
+</html>
